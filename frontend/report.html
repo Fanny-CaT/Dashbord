@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-powered website analyzer. Get an instant 8-point audit, score, grade, and sales pitch angle for any website. Powered by Amazon Nova 2 Lite.">
+  <title>Website Report — SiteScope AI</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/report.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-mark">S</span>
+      <span class="nav-logo-text">SiteScope AI</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="analyze.html">Analyze</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="analyze.html" class="nav-cta">Try it free →</a></li>
+    </ul>
+  </nav>
+
+  <main class="report-container">
+
+    <!-- Loading placeholder (hidden once report renders) -->
+    <div id="report-loading" class="loading-state">
+      <p>Loading report…</p>
+    </div>
+
+    <!-- Report Output (hidden until JS populates it) -->
+    <div id="report-output" style="display:none;">
+
+      <!-- Header -->
+      <header class="report-header">
+        <div class="report-header-left">
+          <div id="report-domain" class="report-domain"></div>
+          <h1 id="report-site-title" class="report-site-title"></h1>
+          <div class="report-meta-row">
+            <span id="report-site-type"></span>
+            <span class="report-meta-sep">·</span>
+            <span id="report-timestamp"></span>
+          </div>
+        </div>
+        <div class="report-header-right">
+          <div id="report-score-circle" class="report-score-circle">
+            <span id="report-score-number" class="report-score-number"></span>
+            <span id="report-score-grade" class="report-score-grade"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Summary -->
+      <section class="summary-section">
+        <div class="section-label">Summary</div>
+        <p id="report-summary" class="summary-text"></p>
+      </section>
+
+      <!-- Audit Checks -->
+      <section class="checks-section">
+        <div class="section-label">8-Point Audit</div>
+        <div id="checks-grid" class="checks-grid"></div>
+      </section>
+
+      <!-- Sales Pitch Angle -->
+      <section class="pitch-section">
+        <div class="section-label">Sales Pitch Angle</div>
+        <div class="pitch-box">
+          <p id="report-pitch"></p>
+        </div>
+      </section>
+
+      <!-- Recommendations -->
+      <section class="recs-section">
+        <div class="section-label">Recommendations</div>
+        <div id="recs-list" class="recs-list"></div>
+      </section>
+
+      <!-- Actions Bar -->
+      <div class="actions-bar">
+        <span class="actions-bar-label">Export Report</span>
+        <button id="btn-download-txt" class="btn-secondary">⬇ Download .txt</button>
+        <button id="btn-download-json" class="btn-secondary">⬇ Download .json</button>
+        <button id="btn-analyze-another" class="btn-primary">Analyze Another →</button>
+      </div>
+
+    </div><!-- /report-output -->
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-left">
+      <span class="footer-badge">Powered by Amazon Nova 2 Lite</span>
+      <span class="footer-sep">·</span>
+      <a href="https://github.com/Fanny-CaT/sitescope-ai" class="footer-link" target="_blank" rel="noopener">GitHub</a>
+      <span class="footer-sep">·</span>
+      <a href="about.html" class="footer-link">About</a>
+    </div>
+    <div class="footer-right">#AmazonNova · Amazon Nova AI Hackathon 2026</div>
+  </footer>
+
+  <script type="module" src="assets/js/report.js"></script>
+</body>
+</html>

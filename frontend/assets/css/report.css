@@ -1,0 +1,297 @@
+/* ============================================================
+   SiteScope AI — report.css
+   Styles for report.html only.
+   ============================================================ */
+
+/* ---- Report Container ---- */
+.report-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ---- Report Header ---- */
+.report-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+.report-header-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.report-domain {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.report-site-title {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.report-meta-row {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink3);
+  letter-spacing: 0.07em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.report-meta-sep {
+  color: var(--border);
+}
+
+.report-header-right {
+  flex-shrink: 0;
+}
+
+.report-score-circle {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.report-score-number {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.report-score-grade {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink3);
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+}
+
+/* ---- Summary ---- */
+.summary-section {
+  margin-bottom: 40px;
+}
+
+.summary-text {
+  font-size: 15px;
+  color: var(--ink2);
+  line-height: 1.7;
+}
+
+/* ---- Audit Checks Grid ---- */
+.checks-section {
+  margin-bottom: 40px;
+}
+
+.checks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.check-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px 17px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.check-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.check-icon.pass { background: rgba(45, 106, 79, 0.1); color: var(--green); }
+.check-icon.fail { background: rgba(185, 28, 28, 0.1); color: var(--red); }
+.check-icon.warn { background: rgba(181, 133, 10, 0.1); color: var(--yellow); }
+
+.check-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.check-title {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.check-desc {
+  font-size: 12px;
+  color: var(--ink3);
+  line-height: 1.55;
+}
+
+.check-status-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.check-status-badge.pass { color: var(--green); }
+.check-status-badge.fail { color: var(--red); }
+.check-status-badge.warn { color: var(--yellow); }
+
+/* ---- Sales Pitch Angle ---- */
+.pitch-section {
+  margin-bottom: 40px;
+}
+
+.pitch-box {
+  background: var(--ink);
+  color: #f5f2eb;
+  border-radius: 10px;
+  padding: 24px 28px;
+}
+
+.pitch-box p {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+/* ---- Recommendations ---- */
+.recs-section {
+  margin-bottom: 48px;
+}
+
+.recs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rec-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink2);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.rec-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 500;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+/* ---- Actions Bar ---- */
+.actions-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.actions-bar-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink3);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  flex: 1;
+  min-width: 100px;
+}
+
+/* ---- Loading / Error States ---- */
+.loading-state {
+  text-align: center;
+  padding: 80px 24px;
+}
+
+.loading-state p {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink3);
+  margin-top: 12px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .report-container {
+    padding: 32px 16px 64px;
+  }
+
+  .report-header {
+    flex-direction: column;
+  }
+
+  .report-score-circle {
+    align-self: flex-start;
+  }
+
+  .report-site-title {
+    font-size: 28px;
+  }
+
+  .checks-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions-bar .btn-primary,
+  .actions-bar .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .pitch-box p {
+    font-size: 15px;
+  }
+}

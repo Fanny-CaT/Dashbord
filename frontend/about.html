@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-powered website analyzer. Get an instant 8-point audit, score, grade, and sales pitch angle for any website. Powered by Amazon Nova 2 Lite.">
+  <title>About — SiteScope AI</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    /* About-page-specific inline styles (minimal, page is simple) */
+    .about-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+    .about-hero {
+      margin-bottom: 48px;
+    }
+    .about-hero h1 {
+      font-size: 46px;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+    }
+    .about-hero p {
+      font-size: 17px;
+      color: var(--ink2);
+      line-height: 1.7;
+      max-width: 580px;
+    }
+    .about-section {
+      margin-bottom: 40px;
+    }
+    .about-section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .about-section p {
+      font-size: 15px;
+      color: var(--ink2);
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+    .about-section ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .about-section ul li {
+      font-size: 14px;
+      color: var(--ink2);
+      line-height: 1.6;
+      padding-left: 18px;
+      position: relative;
+    }
+    .about-section ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 12px;
+      top: 1px;
+    }
+    .ascii-block {
+      margin: 16px 0;
+      background: var(--ink);
+      border-radius: 10px;
+      padding: 20px 24px;
+      overflow-x: auto;
+    }
+    .ascii-block pre {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #d4d0c8;
+      line-height: 1.7;
+      margin: 0;
+      white-space: pre;
+    }
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    .tech-table th {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink3);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tech-table td {
+      font-size: 13px;
+      color: var(--ink2);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tech-table tr:last-child td {
+      border-bottom: none;
+    }
+    .tech-table td:first-child {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .hackathon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink2);
+      margin-top: 16px;
+      text-decoration: none;
+      transition: border-color 0.15s;
+    }
+    .hackathon-badge:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    @media (max-width: 768px) {
+      .about-container { padding: 36px 16px 60px; }
+      .about-hero h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-mark">S</span>
+      <span class="nav-logo-text">SiteScope AI</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="analyze.html">Analyze</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="analyze.html" class="nav-cta">Try it free →</a></li>
+    </ul>
+  </nav>
+
+  <main class="about-container">
+
+    <!-- Hero -->
+    <div class="about-hero">
+      <div class="section-label">About the project</div>
+      <h1>What is SiteScope AI?</h1>
+      <p>SiteScope AI is a free tool that lets freelance web developers analyze any client website before a cold call — generating an instant AI-powered audit report with score, grade, and a tailored sales pitch angle.</p>
+    </div>
+
+    <!-- Architecture -->
+    <section class="about-section">
+      <div class="section-label">Architecture</div>
+      <h2>How it works</h2>
+      <p>The frontend is a static multi-page site hosted on GitHub Pages. When you submit a URL, it's sent to a Cloudflare Worker which securely calls Amazon Nova 2 Lite — your API key is never exposed in the browser.</p>
+      <div class="ascii-block">
+        <pre>Browser (GitHub Pages — static HTML/CSS/JS)
+         |
+         | POST { url: "https://example.com" }
+         ↓
+Cloudflare Worker (sitescope-worker.SUBDOMAIN.workers.dev)
+         |
+         | POST /api/v1/chat/completions
+         | Authorization: Bearer NOVA_API_KEY (secret)
+         ↓
+Amazon Nova 2 Lite (nova.amazon.com)
+         |
+         | JSON report response
+         ↓
+Worker parses → returns { result: "..." }
+         |
+         ↓
+Browser renders full report → user downloads</pre>
+      </div>
+    </section>
+
+    <!-- Why Cloudflare -->
+    <section class="about-section">
+      <div class="section-label">Infrastructure</div>
+      <h2>Why Cloudflare Workers?</h2>
+      <ul>
+        <li>Zero cold starts — runs at the edge globally</li>
+        <li>Free tier: 100,000 requests per day</li>
+        <li>Keeps the Nova API key secure on the server side</li>
+        <li>Handles CORS so the static frontend can call Nova</li>
+        <li>No servers to manage, no Docker, no infrastructure cost</li>
+      </ul>
+    </section>
+
+    <!-- Why Nova -->
+    <section class="about-section">
+      <div class="section-label">AI Model</div>
+      <h2>Why Amazon Nova 2 Lite?</h2>
+      <ul>
+        <li>Fast inference — ideal for real-time web analysis</li>
+        <li>Strong structured JSON output — returns the exact report schema</li>
+        <li>Cost-efficient free tier — zero cost during development</li>
+        <li>Native support for detailed, domain-specific reasoning</li>
+        <li>OpenAI-compatible API format — easy to integrate</li>
+      </ul>
+    </section>
+
+    <!-- Tech Stack Table -->
+    <section class="about-section">
+      <div class="section-label">Stack</div>
+      <h2>Tech stack</h2>
+      <table class="tech-table">
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>Technology</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>nova-2-lite-v1</td>
+            <td>Amazon Nova 2 Lite</td>
+            <td>Website analysis &amp; report generation</td>
+          </tr>
+          <tr>
+            <td>workers</td>
+            <td>Cloudflare Workers</td>
+            <td>API proxy, CORS handling, key security</td>
+          </tr>
+          <tr>
+            <td>frontend</td>
+            <td>Vanilla HTML/CSS/JS</td>
+            <td>Static UI, no framework, no build step</td>
+          </tr>
+          <tr>
+            <td>hosting</td>
+            <td>GitHub Pages</td>
+            <td>Free static hosting</td>
+          </tr>
+          <tr>
+            <td>fonts</td>
+            <td>Playfair Display, DM Sans, DM Mono</td>
+            <td>Editorial typography system</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- GitHub + Hackathon -->
+    <section class="about-section">
+      <div class="section-label">Open source</div>
+      <h2>GitHub &amp; Hackathon</h2>
+      <p>SiteScope AI is fully open source. View the source code, deploy your own instance, or contribute improvements on GitHub.</p>
+      <p>Built for the <strong>Amazon Nova AI Hackathon 2026</strong> — exploring how AI can help freelance developers win more clients.</p>
+      <a href="https://github.com/Fanny-CaT/sitescope-ai" class="hackathon-badge" target="_blank" rel="noopener">
+        <span>⭐</span> github.com/Fanny-CaT/sitescope-ai
+      </a>
+      <br>
+      <a href="https://amazon-nova.devpost.com/" class="hackathon-badge" target="_blank" rel="noopener">
+        <span>🏆</span> #AmazonNova · Amazon Nova AI Hackathon 2026
+      </a>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-left">
+      <span class="footer-badge">Powered by Amazon Nova 2 Lite</span>
+      <span class="footer-sep">·</span>
+      <a href="https://github.com/Fanny-CaT/sitescope-ai" class="footer-link" target="_blank" rel="noopener">GitHub</a>
+      <span class="footer-sep">·</span>
+      <a href="about.html" class="footer-link">About</a>
+    </div>
+    <div class="footer-right">#AmazonNova · Amazon Nova AI Hackathon 2026</div>
+  </footer>
+
+</body>
+</html>
